@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClimateGuard — Intelligent Climate &amp; Weather Assistant</title>
+  <meta
+    name="description"
+    content="Live weather intelligence, smart health &amp; hydration guidance, vacation suitability scoring, and 30-year climate history focused on Nepal and worldwide."
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <!-- App Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <!-- External Libraries (Leaflet & Chart.js) -->
+  <script
+    defer
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- ClimateGuard Modular Scripts (defer preserves execution order on both file:// and http://) -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/api/openMeteo.js"></script>
+  <script defer src="js/api/dhmNepal.js"></script>
+  <script defer src="js/engines/healthEngine.js"></script>
+  <script defer src="js/engines/vacationScorer.js"></script>
+  <script defer src="js/engines/climateEngine.js"></script>
+  <script defer src="js/engines/chatEngine.js"></script>
+  <script defer src="js/ui/charts.js"></script>
+  <script defer src="js/ui/mapView.js"></script>
+  <script defer src="js/ui/dashboardView.js"></script>
+  <script defer src="js/ui/healthView.js"></script>
+  <script defer src="js/ui/vacationView.js"></script>
+  <script defer src="js/ui/climateView.js"></script>
+  <script defer src="js/ui/chatView.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <!-- Top Header & Controls -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a href="#dashboard" class="brand" id="brandHomeLink" aria-label="ClimateGuard Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <circle cx="12" cy="11" r="3" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>ClimateGuard</strong>
+          <small>Nepal &amp; Global Climate Intelligence</small>
+        </span>
+      </a>
+
+      <!-- Global Location Search -->
+      <div class="search-wrap" role="search">
+        <div class="search-input-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            id="globalLocationSearch"
+            placeholder="Search any city or destination (e.g. Pokhara, Tokyo, Zurich)..."
+            autocomplete="off"
+            aria-label="Search city or destination"
+          />
+          <button type="button" id="geoLocateBtn" class="icon-btn" title="Use my current location" aria-label="Use my current location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+              <circle cx="12" cy="12" r="7" />
+            </svg>
+          </button>
+        </div>
+        <div id="globalSearchResults" class="search-dropdown hidden" role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <!-- Utility Controls -->
+      <div class="topbar-actions">
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button type="button" class="unit-btn active" data-unit="C" id="unitBtnC">°C</button>
+          <button type="button" class="unit-btn" data-unit="F" id="unitBtnF">°F</button>
+        </div>
+
+        <button type="button" id="refreshDataBtn" class="btn btn-ghost" title="Refresh live weather data">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <span class="hide-sm">Refresh</span>
+        </button>
+
+        <button type="button" id="themeToggleBtn" class="icon-btn-outline" title="Toggle light or dark mode" aria-label="Toggle theme">
+          <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Nepal Quick-Select Bar & Primary Tabs -->
+    <div class="subbar">
+      <nav class="nav-tabs" aria-label="Primary sections">
+        <button type="button" class="nav-tab active" data-tab="dashboard">
+          <span class="tab-dot"></span> Dashboard
+        </button>
+        <button type="button" class="nav-tab" data-tab="health">
+          <span class="tab-dot"></span> Health &amp; Hydration
+        </button>
+        <button type="button" class="nav-tab" data-tab="vacation">
+          <span class="tab-dot"></span> Vacation Checker
+        </button>
+        <button type="button" class="nav-tab" data-tab="climate">
+          <span class="tab-dot"></span> Climate History
+        </button>
+      </nav>
+
+      <div class="quick-locations" aria-label="Nepal &amp; Himalayan quick destinations">
+        <span class="quick-label">Nepal Hubs:</span>
+        <div id="nepalQuickChips" class="quick-chips"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Status / Error Banner -->
+  <div id="globalStatusBanner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- TAB 1: HOME DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel active" aria-labelledby="dashboardHeading">
+      <div id="dashboardContent"></div>
+    </section>
+
+    <!-- TAB 2: SMART HEALTH & HYDRATION ASSISTANT -->
+    <section id="tab-health" class="tab-panel hidden" aria-labelledby="healthHeading">
+      <div id="healthContent"></div>
+    </section>
+
+    <!-- TAB 3: VACATION DESTINATION CHECKER -->
+    <section id="tab-vacation" class="tab-panel hidden" aria-labelledby="vacationHeading">
+      <div id="vacationContent"></div>
+    </section>
+
+    <!-- TAB 4: CLIMATE HISTORY & CLIMATE CHANGE -->
+    <section id="tab-climate" class="tab-panel hidden" aria-labelledby="climateHeading">
+      <div id="climateContent"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>ClimateGuard</strong> — Live environmental &amp; travel intelligence.
+        Data sourced live from
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+        (Forecast, Air Quality, Geocoding &amp; Historical Reanalysis),
+        <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, and
+        <a href="https://dhm.gov.np/" target="_blank" rel="noopener noreferrer">DHM Nepal</a> references.
+      </div>
+      <div class="footer-note">
+        Always verify critical travel or severe-weather decisions with official national meteorological agencies (Nepal Hotline: <strong>1155</strong>).
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
