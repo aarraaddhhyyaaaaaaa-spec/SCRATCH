@@ -1,0 +1,156 @@
+/* ==========================================================================
+   ClimateGuard Design Tokens
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+
+  /* Surfaces & Text (Light Mode Default) */
+  --bg-canvas: #f3f6fb;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f8fafc;
+  --bg-surface-hover: #f1f5f9;
+  --bg-topbar: rgba(255, 255, 255, 0.92);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Brand & Accents */
+  --brand-primary: #0284c7;
+  --brand-primary-hover: #0369a1;
+  --brand-primary-soft: rgba(2, 132, 199, 0.11);
+  --brand-secondary: #0d9488;
+  --brand-secondary-soft: rgba(13, 148, 136, 0.12);
+
+  /* Semantic Severity & Rating Colors */
+  --status-good: #059669;
+  --status-good-bg: rgba(5, 150, 105, 0.11);
+  --status-good-border: rgba(5, 150, 105, 0.28);
+
+  --status-caution: #d97706;
+  --status-caution-bg: rgba(217, 119, 6, 0.12);
+  --status-caution-border: rgba(217, 119, 6, 0.30);
+
+  --status-danger: #dc2626;
+  --status-danger-bg: rgba(220, 38, 38, 0.11);
+  --status-danger-border: rgba(220, 38, 38, 0.30);
+
+  --status-info: #2563eb;
+  --status-info-bg: rgba(37, 99, 235, 0.10);
+  --status-info-border: rgba(37, 99, 235, 0.28);
+
+  --status-violet: #7c3aed;
+  --status-violet-bg: rgba(124, 58, 237, 0.11);
+
+  /* Shadows & Radii */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.10);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  --max-width: 100%;
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0b1120;
+  --bg-surface: #111a2e;
+  --bg-surface-muted: #17233b;
+  --bg-surface-hover: #1e2d4a;
+  --bg-topbar: rgba(17, 26, 46, 0.92);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #0f172a;
+
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+
+  --brand-primary: #38bdf8;
+  --brand-primary-hover: #0ea5e9;
+  --brand-primary-soft: rgba(56, 189, 248, 0.14);
+  --brand-secondary: #2dd4bf;
+  --brand-secondary-soft: rgba(45, 212, 191, 0.14);
+
+  --status-good: #34d399;
+  --status-good-bg: rgba(52, 211, 153, 0.14);
+  --status-good-border: rgba(52, 211, 153, 0.34);
+
+  --status-caution: #fbbf24;
+  --status-caution-bg: rgba(251, 191, 36, 0.14);
+  --status-caution-border: rgba(251, 191, 36, 0.34);
+
+  --status-danger: #f87171;
+  --status-danger-bg: rgba(248, 113, 113, 0.15);
+  --status-danger-border: rgba(248, 113, 113, 0.36);
+
+  --status-info: #60a5fa;
+  --status-info-bg: rgba(96, 165, 250, 0.14);
+  --status-info-border: rgba(96, 165, 250, 0.32);
+
+  --status-violet: #a78bfa;
+  --status-violet-bg: rgba(167, 139, 250, 0.15);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--brand-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
